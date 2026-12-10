@@ -1,0 +1,6 @@
+{
+  "name": "TechVibe",
+  "description": "TechVibe — Modern dark-mode technology, AI, design, and digital marketing studio portal with RBAC, CMS, analytics, and AI + human support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

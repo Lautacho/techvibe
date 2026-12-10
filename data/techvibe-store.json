@@ -1,0 +1,455 @@
+{
+  "company": {
+    "name": "TechVibe",
+    "tagline": "Engineering Digital Products, Applied AI, and Brand Systems",
+    "heroTitle": "Software, AI, and Brand Systems Engineered for Growth",
+    "heroSubtitle": "Headquartered in Abu Qir, Alexandria, TechVibe builds production web applications, scalable back-end platforms, applied AI workflows, cohesive brand identities, and measurable marketing systems.",
+    "aboutHeading": "Built in Alexandria. Operating 24 Hours a Day.",
+    "aboutBody": "TechVibe is a full-spectrum technology and creative studio located in Abu Qir, Alexandria, Egypt. Our engineering, design, and growth teams work around the clock to turn complex business requirements into fast, reliable digital products—backed by transparent EGP pricing and dedicated human support.",
+    "missionStatement": "Deliver high-craft software, practical AI automation, and distinctive brand design with clear timelines and accountable performance reporting.",
+    "location": "Abu Qir, Alexandria, Egypt",
+    "workingHours": "24 Hours Daily · 7 Days a Week",
+    "humanSupportHours": "8:00 AM – 12:00 AM EET · Daily",
+    "phone": "+201008719401",
+    "email": "it.techvibe@gmail.com",
+    "currency": "EGP",
+    "updatedAt": "2026-12-10T12:58:34.506Z"
+  },
+  "socials": [
+    {
+      "id": "soc-whatsapp",
+      "platform": "whatsapp",
+      "label": "WhatsApp Direct",
+      "url": "https://wa.me/201008719401",
+      "active": true
+    },
+    {
+      "id": "soc-facebook",
+      "platform": "facebook",
+      "label": "Facebook Official Page",
+      "url": "https://www.facebook.com/profile.php?id=61597279986804",
+      "active": true
+    }
+  ],
+  "services": [
+    {
+      "id": "srv-frontend",
+      "slug": "front-end-development",
+      "order": 1,
+      "title": "Front-End Development",
+      "category": "Front-End Development",
+      "shortSummary": "Responsive, high-speed web interfaces built with React, TypeScript, and modern design systems.",
+      "description": "We engineer accessible, mobile-first front-end applications optimized for speed, SEO, and smooth interaction across desktop, tablet, and mobile viewports.",
+      "startingPriceEgp": 18000,
+      "billingUnit": "Per Project",
+      "deliveryTimeline": "2 – 4 Weeks",
+      "deliverables": [
+        "React, Next.js & TypeScript architecture",
+        "Responsive layouts across all devices",
+        "Core Web Vitals & bundle optimization",
+        "API integration & state management"
+      ],
+      "imageUrl": "/src/assets/images/service_frontend_dev_1796907159387.jpg",
+      "active": true
+    },
+    {
+      "id": "srv-backend",
+      "slug": "back-end-development",
+      "order": 2,
+      "title": "Back-End Development",
+      "category": "Back-End Development",
+      "shortSummary": "Secure APIs, role-based access systems, databases, and scalable cloud server architectures.",
+      "description": "Reliable server engineering built for real-world traffic—featuring hardened authentication, structured data modeling, real-time notifications, and automated backups.",
+      "startingPriceEgp": 24000,
+      "billingUnit": "Per Project",
+      "deliveryTimeline": "3 – 5 Weeks",
+      "deliverables": [
+        "RESTful & real-time WebSocket/SSE APIs",
+        "Role-based access control & auth security",
+        "Database architecture & query tuning",
+        "Cloud hosting & production telemetry"
+      ],
+      "imageUrl": "/src/assets/images/service_backend_dev_1796907161349.jpg",
+      "active": true
+    },
+    {
+      "id": "srv-ai",
+      "slug": "ai-solutions",
+      "order": 3,
+      "title": "AI Solutions",
+      "category": "AI Solutions",
+      "shortSummary": "Custom bilingual AI assistants, workflow automation, and intelligent data extraction pipelines.",
+      "description": "Practical artificial intelligence tailored to your business operations—from Arabic/English support agents to automated reporting and smart internal knowledge bases.",
+      "startingPriceEgp": 30000,
+      "billingUnit": "Per Solution",
+      "deliveryTimeline": "2 – 6 Weeks",
+      "deliverables": [
+        "Custom LLM assistants & knowledge retrieval",
+        "Arabic & English conversational support bots",
+        "Automated document & ticket routing",
+        "Evaluation benchmarks & cost controls"
+      ],
+      "imageUrl": "/src/assets/images/service_ai_solutions_1796907159313.jpg",
+      "active": true
+    },
+    {
+      "id": "srv-uxui",
+      "slug": "ux-ui-design",
+      "order": 4,
+      "title": "UX / UI Design",
+      "category": "UX/UI Design",
+      "shortSummary": "Research-backed product interfaces, interactive prototypes, and scalable multi-platform UI kits.",
+      "description": "Human-centered digital product design that reduces friction and boosts conversion—delivered with interactive prototypes and clean component specs for engineers.",
+      "startingPriceEgp": 15000,
+      "billingUnit": "Per Product",
+      "deliveryTimeline": "2 – 3 Weeks",
+      "deliverables": [
+        "User flows & information architecture",
+        "Dark & light mode design systems",
+        "Interactive clickable Figma prototypes",
+        "Developer-ready component specs"
+      ],
+      "imageUrl": "/src/assets/images/service_ux_ui_design_1796907159306.jpg",
+      "active": true
+    },
+    {
+      "id": "srv-graphic",
+      "slug": "graphic-design",
+      "order": 5,
+      "title": "Graphic Design",
+      "category": "Graphic Design",
+      "shortSummary": "Distinctive brand identities, logos, print collateral, packaging, and campaign visuals.",
+      "description": "Visual identities engineered to stand out in crowded markets—combining timeless geometric logos, typography systems, packaging mockups, and social creative packs.",
+      "startingPriceEgp": 9500,
+      "billingUnit": "Per Brand Package",
+      "deliveryTimeline": "1 – 2 Weeks",
+      "deliverables": [
+        "Primary logo, monogram & usage rules",
+        "Stationery, print & packaging systems",
+        "Social media & ad creative templates",
+        "Full print & vector source deliverables"
+      ],
+      "imageUrl": "/src/assets/images/service_graphic_design_1796907160096.jpg",
+      "active": true
+    },
+    {
+      "id": "srv-marketing",
+      "slug": "digital-marketing",
+      "order": 6,
+      "title": "Digital Marketing",
+      "category": "Digital Marketing",
+      "shortSummary": "Performance ad campaigns, SEO growth engines, and conversion-focused analytics funnels.",
+      "description": "Full-funnel acquisition strategies built around measurable ROI in EGP—combining targeted Meta and Google campaigns, landing page optimization, and transparent reporting.",
+      "startingPriceEgp": 12000,
+      "billingUnit": "Monthly Retainer",
+      "deliveryTimeline": "Ongoing Monthly",
+      "deliverables": [
+        "Meta, Google Search & TikTok ad management",
+        "Conversion tracking & funnel diagnostics",
+        "Technical & content SEO execution",
+        "Monthly attribution & ROI reporting"
+      ],
+      "imageUrl": "/src/assets/images/service_digital_marketing_1796907161513.jpg",
+      "active": true
+    }
+  ],
+  "projects": [
+    {
+      "id": "prj-alexport",
+      "title": "AlexPort Maritime Operations Portal",
+      "clientName": "Mediterranean Freight Group",
+      "serviceCategory": "Front-End Development",
+      "year": "2026",
+      "outcomeMetric": "-42% Dashboard Load Time across 14 Responsive Views",
+      "summary": "Designed and engineered a dark-mode container scheduling interface with live vessel status filtering, role-aware views, and sub-second route transitions.",
+      "techStack": [
+        "React 19",
+        "TypeScript",
+        "Tailwind CSS",
+        "SSE Live Sync"
+      ],
+      "imageUrl": "/src/assets/images/service_frontend_dev_1796907159387.jpg",
+      "featured": true
+    },
+    {
+      "id": "prj-nilepay",
+      "title": "NilePay Merchant Settlement API",
+      "clientName": "NilePay Financial Services",
+      "serviceCategory": "Back-End Development",
+      "year": "2026",
+      "outcomeMetric": "99.98% Uptime across 120,000+ Monthly EGP Payouts",
+      "summary": "Architected a multi-role settlement engine with webhook signature verification, automated reconciliation reports, and granular audit logs.",
+      "techStack": [
+        "Node.js",
+        "Express",
+        "PostgreSQL",
+        "RBAC Security"
+      ],
+      "imageUrl": "/src/assets/images/service_backend_dev_1796907161349.jpg",
+      "featured": true
+    },
+    {
+      "id": "prj-medtriage",
+      "title": "MedTriage Bilingual AI Intake Assistant",
+      "clientName": "Alexandria Care Clinics",
+      "serviceCategory": "AI Solutions",
+      "year": "2026",
+      "outcomeMetric": "68% Faster Patient Routing in First 90 Days",
+      "summary": "Deployed a bilingual Arabic/English conversational triage assistant integrated with clinic scheduling and human escalation alerts.",
+      "techStack": [
+        "Gemini AI",
+        "Node.js",
+        "Structured JSON",
+        "Live Escalation"
+      ],
+      "imageUrl": "/src/assets/images/service_ai_solutions_1796907159313.jpg",
+      "featured": true
+    },
+    {
+      "id": "prj-qirflow",
+      "title": "QirFlow Fleet & Dispatch Design System",
+      "clientName": "QirFlow Logistics",
+      "serviceCategory": "UX/UI Design",
+      "year": "2025",
+      "outcomeMetric": "+37% Dispatcher Task Completion Speed",
+      "summary": "Conducted operator shadowing and redesigned a 60-screen fleet operations platform into a unified component library with strict accessibility contrast.",
+      "techStack": [
+        "Figma Systems",
+        "UX Research",
+        "Prototyping",
+        "Design Tokens"
+      ],
+      "imageUrl": "/src/assets/images/service_ux_ui_design_1796907159306.jpg",
+      "featured": false
+    },
+    {
+      "id": "prj-roastharbor",
+      "title": "Roast & Harbor Identity & Packaging",
+      "clientName": "Roast & Harbor Coffee Co.",
+      "serviceCategory": "Graphic Design",
+      "year": "2025",
+      "outcomeMetric": "Full Retail Identity Rolled Out Across 4 Branches",
+      "summary": "Crafted an embossed monochrome packaging suite, custom geometric emblem, menu typography, and storefront signage specifications.",
+      "techStack": [
+        "Brand Strategy",
+        "Vector Identity",
+        "Print Packaging",
+        "Typography"
+      ],
+      "imageUrl": "/src/assets/images/service_graphic_design_1796907160096.jpg",
+      "featured": false
+    },
+    {
+      "id": "prj-deltacare",
+      "title": "DeltaCare Multi-Channel Acquisition Funnel",
+      "clientName": "DeltaCare Diagnostics",
+      "serviceCategory": "Digital Marketing",
+      "year": "2026",
+      "outcomeMetric": "+215% Qualified Bookings in 4 Months at 3.8x ROAS",
+      "summary": "Built localized Meta and Google Search campaigns paired with high-intent Arabic/English landing pages and WhatsApp conversion tracking.",
+      "techStack": [
+        "Meta Ads",
+        "Google Search",
+        "Conversion API",
+        "SEO Analytics"
+      ],
+      "imageUrl": "/src/assets/images/service_digital_marketing_1796907161513.jpg",
+      "featured": false
+    }
+  ],
+  "users": [
+    {
+      "id": "usr-super-admin",
+      "name": "Seif El-Torky",
+      "email": "seifeltorky123@gmail.com",
+      "provider": "google",
+      "role": "super_admin",
+      "permissions": [
+        "manage_content",
+        "manage_services",
+        "manage_projects",
+        "manage_socials",
+        "manage_admins",
+        "manage_users",
+        "view_reports",
+        "handle_support"
+      ],
+      "status": "active",
+      "createdAt": "2026-08-01T12:58:34.506Z",
+      "lastLoginAt": "2026-12-10T12:58:34.506Z"
+    },
+    {
+      "id": "usr-agent-1",
+      "name": "Mariam Hassan",
+      "email": "support.techvibe@gmail.com",
+      "provider": "google",
+      "role": "support_agent",
+      "permissions": [
+        "handle_support",
+        "view_reports"
+      ],
+      "status": "active",
+      "createdAt": "2026-09-05T12:58:34.506Z",
+      "lastLoginAt": "2026-12-09T12:58:34.506Z"
+    },
+    {
+      "id": "usr-client-1",
+      "name": "Karim Mansour",
+      "email": "karim.mansour@alexport.eg",
+      "provider": "github",
+      "role": "client",
+      "permissions": [],
+      "status": "active",
+      "createdAt": "2026-10-01T12:58:34.506Z",
+      "lastLoginAt": "2026-12-08T12:58:34.506Z"
+    },
+    {
+      "id": "usr-client-2",
+      "name": "Nourhan Adel",
+      "email": "nourhan@deltacare.eg",
+      "provider": "facebook",
+      "role": "client",
+      "permissions": [],
+      "status": "active",
+      "createdAt": "2026-11-02T12:58:34.506Z",
+      "lastLoginAt": "2026-12-07T12:58:34.506Z"
+    }
+  ],
+  "inquiries": [
+    {
+      "id": "inq-101",
+      "userId": "usr-client-1",
+      "clientName": "Karim Mansour",
+      "clientEmail": "karim.mansour@alexport.eg",
+      "clientPhone": "+201012345678",
+      "serviceId": "srv-frontend",
+      "serviceTitle": "Front-End Development",
+      "budgetEgp": 28000,
+      "message": "Need a multi-branch logistics tracking dashboard in English with mobile support.",
+      "status": "won",
+      "createdAt": "2026-09-06T12:58:34.506Z",
+      "updatedAt": "2026-10-01T12:58:34.506Z"
+    },
+    {
+      "id": "inq-102",
+      "userId": "usr-client-2",
+      "clientName": "Nourhan Adel",
+      "clientEmail": "nourhan@deltacare.eg",
+      "clientPhone": "+201122334455",
+      "serviceId": "srv-marketing",
+      "serviceTitle": "Digital Marketing",
+      "budgetEgp": 16000,
+      "message": "Monthly lead generation campaign for Alexandria medical diagnostic branches.",
+      "status": "won",
+      "createdAt": "2026-10-04T12:58:34.507Z",
+      "updatedAt": "2026-11-01T12:58:34.507Z"
+    },
+    {
+      "id": "inq-103",
+      "userId": "usr-client-1",
+      "clientName": "Karim Mansour",
+      "clientEmail": "karim.mansour@alexport.eg",
+      "clientPhone": "+201012345678",
+      "serviceId": "srv-ai",
+      "serviceTitle": "AI Solutions",
+      "budgetEgp": 38000,
+      "message": "Automated customs invoice extraction and shipment Q&A assistant.",
+      "status": "quoted",
+      "createdAt": "2026-11-07T12:58:34.507Z",
+      "updatedAt": "2026-12-01T12:58:34.507Z"
+    },
+    {
+      "id": "inq-104",
+      "userId": "usr-client-2",
+      "clientName": "Nourhan Adel",
+      "clientEmail": "nourhan@deltacare.eg",
+      "clientPhone": "+201122334455",
+      "serviceId": "srv-uxui",
+      "serviceTitle": "UX / UI Design",
+      "budgetEgp": 19500,
+      "message": "Patient booking portal redesign with dark/light mode support.",
+      "status": "reviewing",
+      "createdAt": "2026-12-05T12:58:34.507Z",
+      "updatedAt": "2026-12-08T12:58:34.507Z"
+    }
+  ],
+  "tickets": [
+    {
+      "id": "tkt-201",
+      "userId": "usr-client-1",
+      "userName": "Karim Mansour",
+      "userEmail": "karim.mansour@alexport.eg",
+      "subject": "Front-End deployment staging domain verification",
+      "channel": "human",
+      "priority": "normal",
+      "status": "resolved",
+      "assignedAgentName": "Mariam Hassan",
+      "createdAt": "2026-11-06T12:58:34.507Z",
+      "updatedAt": "2026-11-07T12:58:34.507Z",
+      "messages": [
+        {
+          "id": "msg-1",
+          "senderId": "usr-client-1",
+          "senderName": "Karim Mansour",
+          "senderRole": "client",
+          "text": "Hello TechVibe team, can we verify the staging SSL certificate for our portal?",
+          "createdAt": "2026-11-06T12:58:34.507Z"
+        },
+        {
+          "id": "msg-2",
+          "senderId": "usr-agent-1",
+          "senderName": "Mariam Hassan",
+          "senderRole": "agent",
+          "text": "Hi Karim! Our infrastructure team verified the TLS certificate and DNS records. Staging is live.",
+          "createdAt": "2026-11-07T12:58:34.507Z"
+        }
+      ]
+    },
+    {
+      "id": "tkt-202",
+      "userId": "usr-client-2",
+      "userName": "Nourhan Adel",
+      "userEmail": "nourhan@deltacare.eg",
+      "subject": "Requesting Q4 Digital Marketing attribution breakdown",
+      "channel": "human",
+      "priority": "high",
+      "status": "open",
+      "createdAt": "2026-12-09T12:58:34.507Z",
+      "updatedAt": "2026-12-09T12:58:34.507Z",
+      "messages": [
+        {
+          "id": "msg-3",
+          "senderId": "usr-client-2",
+          "senderName": "Nourhan Adel",
+          "senderRole": "client",
+          "text": "Hi! Could an account specialist share the updated EGP cost-per-lead figures for Alexandria?",
+          "createdAt": "2026-12-09T12:58:34.507Z"
+        }
+      ]
+    }
+  ],
+  "notifications": [
+    {
+      "id": "ntf-1",
+      "recipientUserId": "admins",
+      "title": "Open Human Support Ticket",
+      "body": "Nourhan Adel opened a high-priority ticket: Requesting Q4 Digital Marketing attribution breakdown.",
+      "type": "support",
+      "readBy": [],
+      "createdAt": "2026-12-09T12:58:34.507Z",
+      "linkTab": "support"
+    },
+    {
+      "id": "ntf-2",
+      "recipientUserId": "admins",
+      "title": "New UX/UI Project Inquiry",
+      "body": "Nourhan Adel requested a quote for UX / UI Design (19,500 EGP).",
+      "type": "inquiry",
+      "readBy": [],
+      "createdAt": "2026-12-08T12:58:34.507Z",
+      "linkTab": "inquiries"
+    }
+  ],
+  "aiChatCounter": 14,
+  "sessions": {}
+}
