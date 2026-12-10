@@ -2,7 +2,6 @@ import express from 'express';
 import dotenv from 'dotenv';
 import path from 'path';
 import fs from 'fs';
-import { createServer as createViteServer } from 'vite';
 import { GoogleGenAI } from '@google/genai';
 import {
   ALL_PERMISSIONS,
@@ -32,7 +31,7 @@ import type {
 
 dotenv.config();
 
-const PORT = 3000;
+const PORT = Number(process.env.PORT) || 3000;
 const app = express();
 app.use(express.json({ limit: '2mb' }));
 
@@ -956,6 +955,7 @@ async function startServer() {
   const distPath = path.resolve(process.cwd(), 'dist');
 
   if (!isProd || !fs.existsSync(distPath)) {
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',
