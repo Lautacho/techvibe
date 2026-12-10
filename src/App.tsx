@@ -5,6 +5,7 @@ import { PublicPortal } from './components/PublicPortal';
 import { AdminDashboard, type AdminTabKey } from './components/AdminDashboard';
 import { SupportCenter } from './components/SupportCenter';
 import { apiFetch, getStoredToken, setStoredToken, userCanAccessAdmin } from './lib/api';
+import { firebaseSignOut, initFirebaseAuth } from './lib/firebaseAuth';
 import type {
   AppNotification,
   SiteBootstrapData,
@@ -41,6 +42,11 @@ export default function App() {
   const loadSiteData = useCallback(async () => {
     const data = await apiFetch<SiteBootstrapData>('/api/site-data');
     setSiteData(data);
+  }, []);
+
+  useEffect(() => {
+    const unsubscribe = initFirebaseAuth();
+    return () => unsubscribe();
   }, []);
 
   useEffect(() => {
@@ -137,7 +143,10 @@ export default function App() {
 
   const handleSignOut = async () => {
     try {
-      await apiFetch('/api/auth/logout', { method: 'POST' });
+      await Promise.allSettled([
+        apiFetch('/api/auth/logout', { method: 'POST' }),
+        firebaseSignOut(),
+      ]);
     } catch {
       // ignore
     }

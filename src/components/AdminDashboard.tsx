@@ -797,24 +797,40 @@ export function AdminDashboard({
             <div className="space-y-6">
               <div className="bg-[#111114] border border-zinc-800 rounded-xl p-6 flex flex-wrap items-center justify-between gap-4">
                 <div className="flex items-center gap-4">
+                  <img
+                    src="/src/assets/images/techvibe_brand_logo_1796924297785.jpg"
+                    alt="TechVibe Brand Emblem"
+                    referrerPolicy="no-referrer"
+                    className="w-14 h-14 rounded-xl object-cover border border-zinc-700 shrink-0"
+                  />
                   <TechVibeLogo size="lg" />
                   <div>
                     <h2 className="font-display text-sm font-bold text-zinc-100">
-                      TechVibe Brand Logo
+                      TechVibe Brand Logo Suite
                     </h2>
                     <p className="text-xs text-zinc-400">
-                      Scalable geometric vector emblem ready for web, print, and social headers.
+                      High-resolution 3D metallic emblem and scalable vector SVG wordmark ready for web, social, and print.
                     </p>
                   </div>
                 </div>
-                <button
-                  type="button"
-                  onClick={handleDownloadLogoSvg}
-                  className="px-4 py-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-zinc-100 inline-flex items-center gap-2"
-                >
-                  <Download className="w-3.5 h-3.5 text-amber-400" />
-                  <span>Download SVG Logo</span>
-                </button>
+                <div className="flex flex-wrap items-center gap-2">
+                  <a
+                    href="/src/assets/images/techvibe_brand_logo_1796924297785.jpg"
+                    download="techvibe-emblem.jpg"
+                    className="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-xs font-semibold text-zinc-950 inline-flex items-center gap-2"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    <span>Download Logo Image</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleDownloadLogoSvg}
+                    className="px-4 py-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-zinc-100 inline-flex items-center gap-2"
+                  >
+                    <Download className="w-3.5 h-3.5 text-amber-400" />
+                    <span>Download SVG Logo</span>
+                  </button>
+                </div>
               </div>
 
               <form

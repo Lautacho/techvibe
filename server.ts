@@ -120,33 +120,159 @@ app.get('/api/public/config', (_req, res) => {
   });
 });
 
-// Authentication (Google / Facebook / GitHub)
-app.post('/api/auth/session', (req, res) => {
-  const { name, email, provider } = req.body as {
-    name?: string;
-    email?: string;
+interface FirebaseLookupUser {
+  localId: string;
+  email?: string;
+  emailVerified?: boolean;
+  displayName?: string;
+  photoUrl?: string;
+  disabled?: boolean;
+  providerUserInfo?: { providerId: string; email?: string; displayName?: string }[];
+}
+
+function getFirebaseWebApiKey(): string | null {
+  try {
+    const cfgPath = path.resolve(process.cwd(), 'firebase-applet-config.json');
+    if (!fs.existsSync(cfgPath)) return null;
+    const raw = JSON.parse(fs.readFileSync(cfgPath, 'utf-8')) as { apiKey?: string };
+    return raw.apiKey || null;
+  } catch {
+    return null;
+  }
+}
+
+// Strict Authentication: verifies ID token + Google OAuth userinfo directly with Google before opening session
+app.post('/api/auth/verify-provider', async (req, res) => {
+  const { idToken, googleAccessToken, provider } = req.body as {
+    idToken?: string;
+    googleAccessToken?: string;
     provider?: AuthProviderType;
   };
+
   if (!provider || !['google', 'facebook', 'github'].includes(provider)) {
     res.status(400).json({ error: 'Unsupported auth provider.' });
     return;
   }
-  if (!email || typeof email !== 'string') {
-    res.status(400).json({ error: 'Email is required to sign in.' });
+  if (!idToken || typeof idToken !== 'string') {
+    res.status(401).json({ error: 'A valid provider ID token is required.' });
     return;
   }
 
-  const result = upsertUserSession({
-    name: typeof name === 'string' ? name : '',
-    email,
-    provider,
-  });
-  if ('error' in result) {
-    res.status(403).json({ error: result.error });
+  const firebaseApiKey = getFirebaseWebApiKey();
+  if (!firebaseApiKey) {
+    res.status(503).json({ error: 'Authentication configuration is missing on the server.' });
     return;
   }
 
-  res.json({ user: result.user, token: result.token });
+  try {
+    // Step 1: Verify ID Token directly with Google Identity Toolkit
+    const lookupRes = await fetch(
+      `https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${encodeURIComponent(firebaseApiKey)}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ idToken }),
+      }
+    );
+
+    if (!lookupRes.ok) {
+      res.status(401).json({ error: 'Google verification rejected this sign-in token.' });
+      return;
+    }
+
+    const lookupJson = (await lookupRes.json()) as { users?: FirebaseLookupUser[] };
+    const fbUser = lookupJson.users?.[0];
+    if (!fbUser || !fbUser.email) {
+      res.status(401).json({ error: 'Verified account email was not returned by provider.' });
+      return;
+    }
+    if (fbUser.disabled) {
+      res.status(403).json({ error: 'This account is disabled in Google/Firebase Authentication.' });
+      return;
+    }
+
+    const expectedProviderId =
+      provider === 'google'
+        ? 'google.com'
+        : provider === 'facebook'
+          ? 'facebook.com'
+          : 'github.com';
+
+    const hasMatchingProvider = fbUser.providerUserInfo?.some(
+      (p) => p.providerId === expectedProviderId
+    );
+    if (!hasMatchingProvider) {
+      res.status(401).json({ error: `Token does not match ${provider} authentication provider.` });
+      return;
+    }
+
+    let verifiedName = fbUser.displayName || '';
+    let verifiedEmail = fbUser.email;
+    let verifiedAvatar = fbUser.photoUrl;
+
+    // Step 2: For Google Sign-In, strictly require emailVerified === true AND verify directly against Google OAuth UserInfo
+    if (provider === 'google') {
+      if (!fbUser.emailVerified) {
+        res.status(403).json({ error: 'Your Google email address is not verified.' });
+        return;
+      }
+      if (!googleAccessToken || typeof googleAccessToken !== 'string') {
+        res.status(401).json({ error: 'Google OAuth verification token is missing.' });
+        return;
+      }
+
+      const googleRes = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+        headers: { Authorization: `Bearer ${googleAccessToken}` },
+      });
+      if (!googleRes.ok) {
+        res.status(401).json({ error: 'Google OAuth userinfo check failed. Please sign in again.' });
+        return;
+      }
+
+      const googleProfile = (await googleRes.json()) as {
+        email?: string;
+        email_verified?: boolean;
+        name?: string;
+        picture?: string;
+      };
+
+      if (
+        !googleProfile.email ||
+        !googleProfile.email_verified ||
+        googleProfile.email.toLowerCase() !== fbUser.email.toLowerCase()
+      ) {
+        res.status(403).json({
+          error: 'Google account verification failed: email mismatch or unverified Google account.',
+        });
+        return;
+      }
+
+      verifiedEmail = googleProfile.email;
+      verifiedName = googleProfile.name || verifiedName;
+      verifiedAvatar = googleProfile.picture || verifiedAvatar;
+    } else if (!fbUser.emailVerified) {
+      res.status(403).json({
+        error: `Please verify your email address with ${provider} before signing in.`,
+      });
+      return;
+    }
+
+    const result = upsertUserSession({
+      name: verifiedName,
+      email: verifiedEmail,
+      provider,
+      avatarUrl: verifiedAvatar,
+    });
+    if ('error' in result) {
+      res.status(403).json({ error: result.error });
+      return;
+    }
+
+    res.json({ user: result.user, token: result.token });
+  } catch (err) {
+    console.error('Strict auth verification error:', err);
+    res.status(502).json({ error: 'Unable to reach Google verification servers. Please try again.' });
+  }
 });
 
 app.get('/api/auth/me', requireAuth, (req, res) => {

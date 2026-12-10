@@ -555,6 +555,7 @@ export function upsertUserSession(params: {
   name: string;
   email: string;
   provider: AuthProviderType;
+  avatarUrl?: string;
 }): { user: UserAccount; token: string } | { error: string } {
   const store = loadStore();
   const normalizedEmail = params.email.trim().toLowerCase();
@@ -571,6 +572,7 @@ export function upsertUserSession(params: {
     }
     existing.name = params.name.trim() || existing.name;
     existing.provider = params.provider;
+    if (params.avatarUrl) existing.avatarUrl = params.avatarUrl;
     existing.lastLoginAt = now;
     if (normalizedEmail === SUPER_ADMIN_EMAIL.toLowerCase()) {
       existing.role = 'super_admin';
@@ -587,6 +589,7 @@ export function upsertUserSession(params: {
       role,
       permissions: [...ROLE_DEFAULT_PERMISSIONS[role]],
       status: 'active',
+      avatarUrl: params.avatarUrl,
       createdAt: now,
       lastLoginAt: now,
     };
@@ -594,8 +597,8 @@ export function upsertUserSession(params: {
     store.notifications.unshift({
       id: generateId('ntf'),
       recipientUserId: 'admins',
-      title: 'New Account Registered',
-      body: `${existing.name} (${existing.email}) signed in via ${params.provider}.`,
+      title: 'New Verified Account Registered',
+      body: `${existing.name} (${existing.email}) verified via ${params.provider}.`,
       type: 'security',
       readBy: [],
       createdAt: now,
